@@ -9004,7 +9004,7 @@
             ],
             chapelStaircase: [
                 fillRect(COLORS.royalChapel, 1, 25, 11, 7),
-                fillRect(COLORS.royalChapel, 5, 21, 11, 7),
+                fillRect(COLORS.royalChapel, 5, 21, 7, 7),
                 fillRect(COLORS.royalChapel, 9, 17, 7, 7),
                 fillRect(COLORS.royalChapel, 13, 13, 7, 7),
                 fillRect(COLORS.royalChapel, 17, 9, 7, 7),
