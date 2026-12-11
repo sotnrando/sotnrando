@@ -142,7 +142,7 @@
             <div>
                 <input id="generateButton" type="submit" value="Generate a seed file in .PPF format" disabled />
                 <p id="generationStatus"></p>
-                <p><a id="downloadPPFLink"></a></p>
+                <p><button id="downloadPPFButton" type="button" hidden></button></p>
                 <p id="debugInfo"></p>
             </div>
         </div>
@@ -343,18 +343,19 @@
             console.log('shortDescription:', shortDescription)
             const ppfData = generatePPF(data.extraction, processedOptions.changes, shortDescription)
             console.log('ppfData.length:', ppfData.length)
-            // Create link to downloadable PPF
-            const link = document.getElementById('downloadPPFLink')
+            // Create button for downloadable PPF
+            const button = document.getElementById('downloadPPFButton')
             const fileName = processedOptions.seeds.seedName + '.ppf'
-            link.innerHTML = 'Download '+ fileName
-            link.download = fileName
             const blobData = new Blob([ppfData], {
                 type: 'application/octet-binary',
             })
-            link.href = window.URL.createObjectURL(blobData)
-            document.getElementById('generateButton').value = 'Generate another seed file in .PPF format'
-            document.getElementById('generationStatus').innerHTML = `<strong>Finished</strong> generating after ${processedOptions.analysis.solver.attempts} attempt(s)!`
-            document.getElementById('debugInfo').innerHTML = `Debug info: [${shortDescription}]`
+            if (data.ppfUrl) {
+                window.URL.revokeObjectURL(data.ppfUrl) // free the previous seed's blob
+            }
+            data.ppfUrl = window.URL.createObjectURL(blobData)
+            data.ppfFileName = fileName
+            button.textContent = 'Download ' + fileName
+            button.hidden = false
         }
 
         document.getElementById('binFile')
@@ -384,11 +385,20 @@
             })
             reader.readAsArrayBuffer(selectedFile)
         })
+
+        document.getElementById('downloadPPFButton')
+        .addEventListener('click', () => {
+            const a = document.createElement('a')
+            a.href = data.ppfUrl
+            a.download = data.ppfFileName
+            document.body.appendChild(a)
+            a.click()
+            a.remove()
+        })
         
         document.getElementById('generateButton')
         .addEventListener('click', () => {
-            const link = document.getElementById('downloadPPFLink')
-            link.innerHTML = ''
+            document.getElementById('downloadPPFButton').hidden = true
             document.getElementById('generationStatus').innerHTML = '<strong>Generating</strong> ... if one of the bolded options above was selected, this may take a few minutes.'
             document.getElementById('debugInfo').innerHTML = ''
             setTimeout(generateSeed, 5)
