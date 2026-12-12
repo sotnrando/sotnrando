@@ -1146,6 +1146,28 @@
 	simple: true,
  	argvFlag: "bool",
 	autoBuild: true
+  }, {
+	name: "Gravity Boost", 
+	longId: "gravityBoostMode", 
+	shortId: "gravityBoost", 
+	htmlElement: "gravity-boost", 
+	cliArg: "gb", 
+	longDescript: "Hold cross to lengthen the gravity jump (No limit).", 
+	shortDescript: "Cross lengthens gravity jumps.", 
+	incompatibleOptions: [
+	],
+	requiredOptions: [
+	],
+	incompatiblePresets: [
+		"anguish",
+		"agonize-twtw",
+		"dog-life"
+	], 
+	functionCall: util.applyGravityBoostPatches, 
+	rngNeeded: false, 
+	simple: true,
+ 	argvFlag: "bool",
+	autoBuild: true
   }
 
 //   , {

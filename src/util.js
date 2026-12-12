@@ -3139,6 +3139,7 @@
     instantDeathMode,
     cornucopiaMode,
     enhancedWeaponsMode,
+    gravityBoostMode,
     newGoalsSet,
     startStatRandoMode,
     writes,
@@ -3200,6 +3201,7 @@
     this.instantDeathMode = instantDeathMode
     this.cornucopiaMode = cornucopiaMode
     this.enhancedWeaponsMode = enhancedWeaponsMode
+    this.gravityBoostMode = gravityBoostMode
     this.newGoalsSet = newGoalsSet
     this.startStatRandoMode = startStatRandoMode
     if (writes) {
@@ -3417,6 +3419,8 @@
     this.cornucopia = false
     // enhance Weapons
     this.enhancedWeapons = false
+    // gravity boost
+    this.gravityBoost = false
     // new goals for completion.
     this.newGoals = undefined
     // Starting Stat Randomizer
@@ -3806,6 +3810,9 @@
     }
     if ('enhancedWeaponsMode' in json) {
       builder.enhancedWeaponsMode(json.enhancedWeaponsMode)
+    }
+    if ('gravityBoostMode' in json) {
+      builder.gravityBoostMode(json.gravityBoostMode)
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in json) {
@@ -4230,6 +4237,9 @@
     }
     if ('enhancedWeaponsMode' in preset) {
       this.enhancedWeapons = preset.enhancedWeaponsMode
+    }
+    if ('gravityBoostMode' in preset) {
+      this.gravityBoost = preset.gravityBoost
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in preset) {
@@ -5112,6 +5122,11 @@
       this.enhancedWeapons = enabled
     }
   
+  PresetBuilder.prototype.gravityBoostMode =
+    function gravityBoostMode(enabled) {
+      this.gravityBoost = enabled
+    }
+  
   // ============================== Preset: Argument ==========================
   
   // Assign New Goals
@@ -5478,6 +5493,7 @@
     const instantDeath = self.instantDeath
     const cornucopia = self.cornucopia
     const enhancedWeapons = self.enhancedWeapons
+    const gravityBoost = self.gravityBoost
     const newGoals = self.newGoals
     const startStatRando = self.startStatRando
     const writes = self.writes
@@ -5539,6 +5555,7 @@
       instantDeath,
       cornucopia,
       enhancedWeapons,
+      gravityBoost,
       newGoals,
       startStatRando,
       writes,
@@ -12459,6 +12476,16 @@
     return data
   }
 
+  function applyGravityBoostPatches() {
+    // console.log('Enhanced Weapon Patches')
+
+    const data = new checked()
+    
+    offset = data.writeWord(0x00130940, 0x08026238)
+
+    return data
+  }
+
   // =========================================================================
   //  #region Website: Argument
   // =========================================================================
@@ -13346,6 +13373,7 @@
     applyCornucopiaModePatches: applyCornucopiaModePatches,
     applyRainbowMantlePatches: applyRainbowMantlePatches,
     applyEnhancedWeaponPatches: applyEnhancedWeaponPatches,
+    applyGravityBoostPatches: applyGravityBoostPatches,
     applyAlucardLiner: applyAlucardLiner,
     randomizeRelics: randomizeRelics,
     randomizeItems: randomizeItems,
