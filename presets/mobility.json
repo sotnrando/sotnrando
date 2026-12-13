@@ -41,6 +41,7 @@
   "shopPriceRandoMode": true,
   "zeroDollarRelicMode": true,
   "openClockStatueMode": true,
+  "gravityBoostMode": true,
 
   "alias": [{
     "comment": "Alias Mirror as Mirror",

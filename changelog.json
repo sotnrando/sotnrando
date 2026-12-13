@@ -1,6 +1,26 @@
 {
     "changelog": [
         {
+            "date": "December 10, 2026",
+            "sections": {
+                "Preset Updates": [
+                    "Added Gravity Boost to Mobility.",
+                    "Removed the Spring Tournament presets from the website.",
+                    "eldri7ch lives, out of the raging storm in the dead of the night. The ravenous, blood-sick creature searches for its Glitch logic."
+                ],
+                "Option Updates": [
+                    "Added Gravity Boost Mode."
+                ],
+                "Website Updates": [
+                    "Added SOTN Map Randomizer as a separate page. It is available under the 'Randomizer' drop-down on the navbar."
+                ],
+                "Program Updates": [
+                    "Updated the project description.",
+                    "Updated package author."
+                ]
+            }
+        },
+        {
             "date": "November 9, 2026",
             "sections": {
                 "Preset Updates": [
