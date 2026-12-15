@@ -8409,7 +8409,7 @@
       case 0x0b:
         offset = 0x0563e4c0
         offset = data.writeWord(offset, 0x34020001)
-        data.writeChar(offset, 0x00000000)
+        data.writeWord(offset, 0x00000000)
 
         data.writeWord(0x0563e7a8, 0x34020001)
         data.writeWord(0x0563ebcc, 0x34020001)
