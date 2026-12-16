@@ -3139,6 +3139,7 @@
     instantDeathMode,
     cornucopiaMode,
     enhancedWeaponsMode,
+    gravityBoostMode,
     newGoalsSet,
     startStatRandoMode,
     writes,
@@ -3200,6 +3201,7 @@
     this.instantDeathMode = instantDeathMode
     this.cornucopiaMode = cornucopiaMode
     this.enhancedWeaponsMode = enhancedWeaponsMode
+    this.gravityBoostMode = gravityBoostMode
     this.newGoalsSet = newGoalsSet
     this.startStatRandoMode = startStatRandoMode
     if (writes) {
@@ -3417,6 +3419,8 @@
     this.cornucopia = false
     // enhance Weapons
     this.enhancedWeapons = false
+    // gravity boost
+    this.gravityBoost = false
     // new goals for completion.
     this.newGoals = undefined
     // Starting Stat Randomizer
@@ -3806,6 +3810,9 @@
     }
     if ('enhancedWeaponsMode' in json) {
       builder.enhancedWeaponsMode(json.enhancedWeaponsMode)
+    }
+    if ('gravityBoostMode' in json) {
+      builder.gravityBoostMode(json.gravityBoostMode)
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in json) {
@@ -4230,6 +4237,9 @@
     }
     if ('enhancedWeaponsMode' in preset) {
       this.enhancedWeapons = preset.enhancedWeaponsMode
+    }
+    if ('gravityBoostMode' in preset) {
+      this.gravityBoost = preset.gravityBoost
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in preset) {
@@ -5112,6 +5122,11 @@
       this.enhancedWeapons = enabled
     }
   
+  PresetBuilder.prototype.gravityBoostMode =
+    function gravityBoostMode(enabled) {
+      this.gravityBoost = enabled
+    }
+  
   // ============================== Preset: Argument ==========================
   
   // Assign New Goals
@@ -5478,6 +5493,7 @@
     const instantDeath = self.instantDeath
     const cornucopia = self.cornucopia
     const enhancedWeapons = self.enhancedWeapons
+    const gravityBoost = self.gravityBoost
     const newGoals = self.newGoals
     const startStatRando = self.startStatRando
     const writes = self.writes
@@ -5539,6 +5555,7 @@
       instantDeath,
       cornucopia,
       enhancedWeapons,
+      gravityBoost,
       newGoals,
       startStatRando,
       writes,
@@ -5630,15 +5647,17 @@
     // Skip 1 word for the MapCellAddress and Mask, so we jump over offset = 0x3711a6c to 0x3711a70
     offset = 0x3711a70
 
-    offset = data.writeWord(offset,0x0802623a)
+    offset = data.writeWord(offset,0x0802623c)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x08026278)
+    offset = data.writeWord(offset,0x08026270)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x0802636b)
+    offset = data.writeWord(offset,0x08026302)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x0802637a)
+    offset = data.writeWord(offset,0x08026311)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x080263b5)
+    offset = data.writeWord(offset,0x0802634c)
+    offset = data.writeWord(offset,0x00)
+    offset = data.writeWord(offset,0x08026387)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x00)
@@ -5654,7 +5673,7 @@
     offset = data.writeWord(offset,0x14a60004)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x3c058009)
-    offset = data.writeWord(offset,0x34a58fc0)
+    offset = data.writeWord(offset,0x34a58e4c)
     offset = data.writeWord(offset,0xac850000)
     offset = data.writeWord(offset,0x3c048009)
     offset = data.writeWord(offset,0x348488b4)
@@ -5676,17 +5695,7 @@
     offset = data.writeWord(offset,0x0c53024)
     offset = data.writeWord(offset,0x10c00003)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x0c026297)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x3c048009)
-    offset = data.writeWord(offset,0x348488b0)
-    offset = data.writeWord(offset,0x8c860000)
-    offset = data.writeWord(offset,0x3c050100)
-    offset = data.writeWord(offset,0x34a50000)
-    offset = data.writeWord(offset,0x0c53024)
-    offset = data.writeWord(offset,0x10c00003)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x0c02630a)
+    offset = data.writeWord(offset,0x0c02628f)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x3c048009)
     offset = data.writeWord(offset,0x348488b0)
@@ -5738,7 +5747,7 @@
     offset = data.writeWord(offset,0x27bdffe0)
     offset = data.writeWord(offset,0xafbf0004)
     offset = data.writeWord(offset,0x3c068009)
-    offset = data.writeWord(offset,0x34c68a48)
+    offset = data.writeWord(offset,0x34c68a28)
     offset = data.writeWord(offset,0x3c078009)
     offset = data.writeWord(offset,0x8cc40000)
     offset = data.writeWord(offset,0x34e77490)
@@ -5747,14 +5756,14 @@
     offset = data.writeWord(offset,0x30a5a000)
     offset = data.writeWord(offset,0x14a00039)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x0c0262e0)
+    offset = data.writeWord(offset,0x0c0262d8)
     offset = data.writeWord(offset,0x34040000)
-    offset = data.writeWord(offset,0x080262db)
+    offset = data.writeWord(offset,0x080262d3)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x94e40004)
     offset = data.writeWord(offset,0x94e20004)
     offset = data.writeWord(offset,0x3c068009)
-    offset = data.writeWord(offset,0x34c68a4c)
+    offset = data.writeWord(offset,0x34c68a2c)
     offset = data.writeWord(offset,0x30848000)
     offset = data.writeWord(offset,0x10800005)
     offset = data.writeWord(offset,0x8cc50000)
@@ -5792,16 +5801,16 @@
     offset = data.writeWord(offset,0x10a70004)
     offset = data.writeWord(offset,0x10470003)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x080262db)
+    offset = data.writeWord(offset,0x080262d3)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0xacc00000)
     offset = data.writeWord(offset,0xacc00004)
     offset = data.writeWord(offset,0xacc00008)
     offset = data.writeWord(offset,0xacc0000c)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x0c0262e0)
+    offset = data.writeWord(offset,0x0c0262d8)
     offset = data.writeWord(offset,0x34040001)
-    offset = data.writeWord(offset,0x080262db)
+    offset = data.writeWord(offset,0x080262d3)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x8fbf0004)
     offset = data.writeWord(offset,0x00)
@@ -5809,7 +5818,7 @@
     offset = data.writeWord(offset,0x03e00008)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x3c068009)
-    offset = data.writeWord(offset,0x34c68a48)
+    offset = data.writeWord(offset,0x34c68a28)
     offset = data.writeWord(offset,0xacc40000)
     offset = data.writeWord(offset,0x10800008)
     offset = data.writeWord(offset,0x00)
@@ -5818,7 +5827,7 @@
     offset = data.writeWord(offset,0x3408c000)
     offset = data.writeWord(offset,0x3407fffd)
     offset = data.writeWord(offset,0x34020002)
-    offset = data.writeWord(offset,0x080262f1)
+    offset = data.writeWord(offset,0x080262e9)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x34050001)
     offset = data.writeWord(offset,0x34048000)
@@ -5849,103 +5858,6 @@
     offset = data.writeWord(offset,0xa4c204c0)
     offset = data.writeWord(offset,0x03e00008)
     offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x27bdffe0)
-    offset = data.writeWord(offset,0xafbf0010)
-    offset = data.writeWord(offset,0x3c058009)
-    offset = data.writeWord(offset,0x34a57c10)
-    offset = data.writeWord(offset,0x8ca20000)
-    offset = data.writeWord(offset,0x34040033)
-    offset = data.writeWord(offset,0x0441023)
-    offset = data.writeWord(offset,0x14400055)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x3c158009)
-    offset = data.writeWord(offset,0x36b58d1c)
-    offset = data.writeWord(offset,0x96a40000)
-    offset = data.writeWord(offset,0x34060001)
-    offset = data.writeWord(offset,0x0862021)
-    offset = data.writeWord(offset,0x34870000)
-    offset = data.writeWord(offset,0x3405003c)
-    offset = data.writeWord(offset,0x0852023)
-    offset = data.writeWord(offset,0x14800049)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x34870000)
-    offset = data.writeWord(offset,0x3c108009)
-    offset = data.writeWord(offset,0x36108d20)
-    offset = data.writeWord(offset,0x3c118009)
-    offset = data.writeWord(offset,0x36318d24)
-    offset = data.writeWord(offset,0x3c128006)
-    offset = data.writeWord(offset,0x3652ebd8)
-    offset = data.writeWord(offset,0x8e080000)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x35090000)
-    offset = data.writeWord(offset,0x0948c0)
-    offset = data.writeWord(offset,0x36330000)
-    offset = data.writeWord(offset,0x02699821)
-    offset = data.writeWord(offset,0x96640000)
-    offset = data.writeWord(offset,0x96450000)
-    offset = data.writeWord(offset,0x34090002)
-    offset = data.writeWord(offset,0x14850008)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x3409000d)
-    offset = data.writeWord(offset,0x01064021)
-    offset = data.writeWord(offset,0x15090002)
-    offset = data.writeWord(offset,0x34170000)
-    offset = data.writeWord(offset,0x01094023)
-    offset = data.writeWord(offset,0x08026326)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x3c14800a)
-    offset = data.writeWord(offset,0x3694381c)
-    offset = data.writeWord(offset,0x0c03a9c8)
-    offset = data.writeWord(offset,0x34090002)
-    offset = data.writeWord(offset,0xa6420000)
-    offset = data.writeWord(offset,0xa6820000)
-    offset = data.writeWord(offset,0x26f70001)
-    offset = data.writeWord(offset,0x0289a021)
-    offset = data.writeWord(offset,0x02699821)
-    offset = data.writeWord(offset,0x02499021)
-    offset = data.writeWord(offset,0x96640000)
-    offset = data.writeWord(offset,0x96450000)
-    offset = data.writeWord(offset,0x340a0004)
-    offset = data.writeWord(offset,0x1557fff4)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x08026364)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0xb1e7c287)
-    offset = data.writeWord(offset,0x94749499)
-    offset = data.writeWord(offset,0xa9e8ae88)
-    offset = data.writeWord(offset,0x942c9c14)
-    offset = data.writeWord(offset,0x9daaa64c)
-    offset = data.writeWord(offset,0x9c68a46b)
-    offset = data.writeWord(offset,0x956ca60f)
-    offset = data.writeWord(offset,0xaca5c0e7)
-    offset = data.writeWord(offset,0xa98ab5ed)
-    offset = data.writeWord(offset,0xb922d183)
-    offset = data.writeWord(offset,0xaceab92e)
-    offset = data.writeWord(offset,0xc5a3da64)
-    offset = data.writeWord(offset,0x9caca910)
-    offset = data.writeWord(offset,0xc628d2ab)
-    offset = data.writeWord(offset,0x94a894cb)
-    offset = data.writeWord(offset,0xba69cb0e)
-    offset = data.writeWord(offset,0x8c649487)
-    offset = data.writeWord(offset,0xb24fc6f3)
-    offset = data.writeWord(offset,0x9ca2acc3)
-    offset = data.writeWord(offset,0xaa13b697)
-    offset = data.writeWord(offset,0xb104b945)
-    offset = data.writeWord(offset,0x9db5a21b)
-    offset = data.writeWord(offset,0xb986d1e8)
-    offset = data.writeWord(offset,0x9517915b)
-    offset = data.writeWord(offset,0xb1e7c287)
-    offset = data.writeWord(offset,0x94749499)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0xae080000)
-    offset = data.writeWord(offset,0xaea70000)
-    offset = data.writeWord(offset,0x00)
-    offset = data.writeWord(offset,0x8fbf0010)
-    offset = data.writeWord(offset,0x27bd0020)
-    offset = data.writeWord(offset,0x03e00008)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x3c028007)
     offset = data.writeWord(offset,0x8c422eec)
@@ -6045,7 +5957,7 @@
     offset = data.writeWord(offset,0x06c0001e)
     offset = data.writeWord(offset,0x26cf0001)
     offset = data.writeWord(offset,0x3c168009)
-    offset = data.writeWord(offset,0x36d68ec8)
+    offset = data.writeWord(offset,0x36d68d24)
     offset = data.writeWord(offset,0x02cfb021)
     offset = data.writeWord(offset,0x92c20000)
     offset = data.writeWord(offset,0x00)
@@ -6063,7 +5975,7 @@
     offset = data.writeWord(offset,0x06c0000c)
     offset = data.writeWord(offset,0x26cf0001)
     offset = data.writeWord(offset,0x3c168009)
-    offset = data.writeWord(offset,0x36d68ec8)
+    offset = data.writeWord(offset,0x36d68d24)
     offset = data.writeWord(offset,0x02cfb021)
     offset = data.writeWord(offset,0x92c20000)
     offset = data.writeWord(offset,0x00)
@@ -6079,6 +5991,18 @@
     offset = data.writeWord(offset,0x27bd0020)
     offset = data.writeWord(offset,0x3402007e)
     offset = data.writeWord(offset,0x0803d3b9)
+    offset = data.writeWord(offset,0x00)
+    offset = data.writeWord(offset,0x84422f6a)
+    offset = data.writeWord(offset,0x3c048009)
+    offset = data.writeWord(offset,0x8c847490)
+    offset = data.writeWord(offset,0x00)
+    offset = data.writeWord(offset,0x30840040)
+    offset = data.writeWord(offset,0x2484ffc0)
+    offset = data.writeWord(offset,0x10800003)
+    offset = data.writeWord(offset,0x00)
+    offset = data.writeWord(offset,0x08044ef3)
+    offset = data.writeWord(offset,0x00)
+    offset = data.writeWord(offset,0x08044f4a)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x3c048013)
     offset = data.writeWord(offset,0x0c004b24)
@@ -6098,7 +6022,7 @@
     offset = data.writeWord(offset,0x34050020)
     offset = data.writeWord(offset,0xa485ffe6)
     offset = data.writeWord(offset,0x3c048009)
-    offset = data.writeWord(offset,0x34849060)
+    offset = data.writeWord(offset,0x34848eec)
     offset = data.writeWord(offset,0x40057000)
     offset = data.writeWord(offset,0x0c004657)
     offset = data.writeWord(offset,0x40066800)
@@ -6118,7 +6042,7 @@
     offset = data.writeWord(offset,0x3c020500)
     offset = data.writeWord(offset,0x0441025)
     offset = data.writeWord(offset,0xac220000)
-    offset = data.writeWord(offset,0x08026416)
+    offset = data.writeWord(offset,0x080263b9)
     offset = data.writeWord(offset,0x00)
     offset = data.writeWord(offset,0x73617243)
     offset = data.writeWord(offset,0x450a2168)
@@ -8485,7 +8409,7 @@
       case 0x0b:
         offset = 0x0563e4c0
         offset = data.writeWord(offset, 0x34020001)
-        data.writeChar(offset, 0x00000000)
+        data.writeWord(offset, 0x00000000)
 
         data.writeWord(0x0563e7a8, 0x34020001)
         data.writeWord(0x0563ebcc, 0x34020001)
@@ -12552,6 +12476,16 @@
     return data
   }
 
+  function applyGravityBoostPatches() {
+    // console.log('Enhanced Weapon Patches')
+
+    const data = new checked()
+    
+    offset = data.writeWord(0x00130940, 0x08026238)
+
+    return data
+  }
+
   // =========================================================================
   //  #region Website: Argument
   // =========================================================================
@@ -13439,6 +13373,7 @@
     applyCornucopiaModePatches: applyCornucopiaModePatches,
     applyRainbowMantlePatches: applyRainbowMantlePatches,
     applyEnhancedWeaponPatches: applyEnhancedWeaponPatches,
+    applyGravityBoostPatches: applyGravityBoostPatches,
     applyAlucardLiner: applyAlucardLiner,
     randomizeRelics: randomizeRelics,
     randomizeItems: randomizeItems,

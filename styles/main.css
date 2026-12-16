@@ -50,6 +50,15 @@ header {
     color: white;
     text-indent: 20px;
 }
+legend,label {
+    color: white;
+}
+
+fieldset {
+    border: 1px solid white;
+    margin: 1em;
+    padding: 1em;
+}
 
 .right {
     text-align: right;
@@ -233,4 +242,14 @@ gold {
     font-size: 0.8em;
     font-style: italic;
     margin-top: 1em;
+}
+#downloadPPFButton {
+    margin: 1em;
+    padding: 0.5em 1em;
+    font-size: 1em;
+    background-color: red;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
 }

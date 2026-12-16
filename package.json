@@ -1,8 +1,9 @@
 {
   "name": "SotN-Randomizer",
-  "version": "26.11.10",
-  "description": "This is a romhacking tool to randomize some things about `Castlevania: Symphony of the Night`.",
+  "version": "26.12.14",
+  "description": "This is a romhacking tool to expand `Castlevania: Symphony of the Night` through randomization of various elements and optional hacks to explore the game engine.",
   "dependencies": {
+    "@sestren/bin-patcher": "1.0.1",
     "colors": "1.4.0",
     "hygen": "6.2.11",
     "seedrandom": "3.0.5",
@@ -14,7 +15,8 @@
   },
   "scripts": {
     "build-presets": "node tools/build-presets",
-    "postinstall": "npm run build-presets"
+    "postinstall": "npm run build-presets",
+    "test": "node --test **/*.test.js"
   },
   "presets": [
     "casual",
@@ -81,9 +83,6 @@
     "anguish",
     "gear-rush",
     "rampage-aut25te",
-    "lycanthrope-spr26te",
-    "nimble-lite-spr26te",
-    "warlock-spr26te",
     "april-fools",
     "gourmet-race",
     "collector",
@@ -93,7 +92,7 @@
   "engines": {
     "node": ">=15"
   },
-  "author": "Wild Mouse <3snowp7im@gmail.com>",
+  "author": "eldri7ch, MottZilla, SacredLucy, CRAZY4BLADES",
   "license": "WTFPL",
   "bugs": {
     "url": "https://github.com/3snowp7im/SotN-Randomizer/issues"
