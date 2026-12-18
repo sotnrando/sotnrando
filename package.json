@@ -16,7 +16,11 @@
   "scripts": {
     "build-presets": "node tools/build-presets",
     "postinstall": "npm run build-presets",
-    "test": "node --test **/*.test.js"
+    "test": "node --test **/*.test.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:strict": "eslint . --max-warnings 0",
+    "lint:report": "eslint . --format json --output-file eslint-report.json"
   },
   "presets": [
     "casual",
@@ -97,5 +101,9 @@
   "bugs": {
     "url": "https://github.com/3snowp7im/SotN-Randomizer/issues"
   },
-  "homepage": "https://sotn.io"
+  "homepage": "https://sotn.io",
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
+  }
 }
