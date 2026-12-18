@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>SOTN Map Rando</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="/images/favicon.ico">
+        <link rel="stylesheet" href="../styles/main.css">
+        <link rel="stylesheet" href="../index.css">
+        <link rel="stylesheet" href="../styles/navbar.css">
+    </head>
+    <body>
+        <header>
+            <h1>Castlevania: Symphony of the Night</h1>
+            <h3>Map Rando Starter Seed and Walkthrough</h3>
+            <p>The resources on this page are designed to walk you through a pregenerated seed.</p>
+        </header>
+        <div id="navbar-container"></div>
+        <script src="/src/navbar.js"></script>
+        <section id="starter-seed">
+            <h2>Starter Seed</h2>
+            <a href="assets/PettyTiger63754.ppf">Download PPF</a>
+            <p>To begin, download the PPF above, and go to ppf.sotn.io to apply the PPF to your vanilla BIN.</p>
+            <p>This seed was generated with the default settings, including:</p>
+            <ul>
+                <li>Shuffle rooms</li>
+                <li>Shuffle stages</li>
+                <li>Shuffle music</li>
+                <li>Randomize enemy drops</li>
+                <li>Randomize items</li>
+                <li>Randomize gear</li>
+                <li>Shuffle relics</li>
+            </ul>
+            <p>
+                What each of these settings changes about the game will be explained as they come up in the seed.
+                For now, what is important to know is that it is possible to complete the game with this seed.
+            </p>
+            <p>
+                Every time a seed is generated, it is ran through a solver that uses logic to determine if a given seed is beatable or not.
+                If the seed is determined by the solver to not be beatable, it is thrown away and a brand new seed is generated.
+                This process repeats until a solvable seed is found.
+            </p>
+        </section>
+        <section id="start">
+            <h2>Getting Started</h2>
+            <p>
+                When your randomized BIN is ready, start up the game, and keep this guide handy.
+                This walkthrough assumes that you have completed the original game and have a Clear File save present on your memory card before continuing.
+                Just before starting a new game, check the File Select Menu to confirm that your BIN has been successfully patched with the correct seed.
+            </p>
+            <img src="assets/001-FileSelectScreen.png" />
+            <p>Where the game normally presents instructions on how to play as Richter, you should see the following text instead:</p>
+            <ul>
+                <li>PettyTiger63754</li>
+                <li>a2157378</li>
+            </ul>
+            <p>
+                If you do not see the above text, confirm that you have a Clear File save present on your memory card and that you successfully replaced the original game's BIN after applying the correct PPF.
+                Once you have confirmed you are playing the correct seed, start a brand new playthrough.
+            </p>
+        </section>
+        <section id="walkthrough">
+            <h2>Prologue and Cube of Zoe Check</h2>
+            <p>
+                The fight with Dracula operates the same as it does in the original game, so finish the Prologue as best you can.
+                After the Prologue, the game will always start you out in Castle Entrance in the room after the drawbridge.
+            </p>
+            <img src="assets/002-RandomizedGear.png" />
+            <p>
+                After the opening cutscene finishes, open the Equipment menu.
+                Because the <strong>Randomize gear</strong> setting was enabled, you will notice that Alucard's starting gear has been randomized.
+                The <strong>Randomize gear</strong> setting alters the following aspects of the game:
+            </p>
+            <ul>
+                <li>Each item of Alucard's starting gear is replaced with a random item of the same type</li>
+                <li>If you qualified for them from the Prologue, the <strong>Neutron Bomb</strong> and <strong>Heart Refresh</strong> are replaced with a random consumable that is not a Library Card</li>
+                <li>The <strong>Green Bone Scimitar</strong> and <strong>Copper Bone Scimitar</strong> in Castle Entrance will drop a random one-handed weapon and a random shield, respectively</li>
+            </ul>
+            <p>
+                Proceed to the right until you enter the room where you meet Death.
+                Because the <strong>Shuffle rooms</strong> setting was enabled, you will notice that the rooms from <strong>Castle Entrance</strong> have been shuffled around.
+                The <strong>Shuffle rooms</strong> setting alters the following aspects of the game:
+            </p>
+            <ul>
+                <li>Rooms within a stage are shuffled around to the extent that is currently possible</li>
+                <li>Red doors will still be found in the same rooms as in the original game</li>
+                <li>Nearly all boss rooms will be adjacent to the same rooms as in the original game</li>
+                <li>The layout of <strong>Castle Entrance</strong> is constrained in such a way as to force you to encounter Death before you can leave the stage, which means he will still take away your starting gear</li>
+            </ul>
+            <img src="assets/003-MeetingDeath.png" />
+            <p>In this seed, there is only one possible path to take in <strong>Castle Entrance</strong>, which forces you to drop down into the Merman room from above, then make your way to the room that normally has the <strong>Cube of Zoe</strong> relic.</p>
+            <img src="assets/004-CheckingCubeOfZoeLocation.png" />
+            <p>
+                Because the <strong>Shuffle relics</strong> setting was enabled, you will notice that the Cube of Zoe relic has been replaced by the Faerie Scroll relic instead.
+                The <strong>Shuffle relics</strong> setting alters the following aspects of the game:
+            </p>
+            <ul>
+                <li>All Relics in the First Castle as well as Gold Ring, Silver Ring, and Spike Breaker will have their locations shuffled around</li>
+                <li>The two non-Vlad Relic locations in Second Castle (Gas Cloud and Force of Echo) will always contain Fire of Bat and Force of Echo, though not necessarily in that order</li>
+            </ul>
+            <p>
+                It is important to note that Holy Glasses and all of the Vlad Relics in Second Castle will still be at their original locations.
+                Because of this, the intended form of progression in map rando is the same as it is in the original game:
+            </p>
+            <ol>
+                <li>Collect all progression relics and Spike Breaker in the First Castle</li>
+                <li>Collect Gold Ring, Silver Ring, and Holy Glasses</li>
+                <li>Save Richter and proceed to the Second Castle</li>
+                <li>Collect all five Vlad Relics and defeat Dracula</li>
+            </ol>
+            <h2>Finding the first form of progression</h2>
+            <p>
+                Proceed left of the Cube of Zoe location through the Red Door.
+                Because the <strong>Shuffle stages</strong> setting was enabled, you will notice that the stage you enter is Royal Chapel instead of Alchemy Laboratory.
+                The <strong>Shuffle stages</strong> setting alters the following aspects of the game:
+            </p>
+            <ul>
+                <li>The links between each stage are shuffled around</li>
+                <li>A stage will never connect to the same stage twice</li>
+                <li>"Dead-end" stages (Long Library and Catacombs) will never connect to "hallway" stages (Colosseum and Clock Tower)</li>
+                <li>Warp Rooms will never connect to either "dead-end" or "hallway" stages</li>
+            </ul>
+            <img src="assets/005-EnteringRoyalChapel.png" />
+            <p>
+                If you bring up the map screen, you will notice that Castle Entrance and Royal Chapel are far apart from one another on the map.
+                Due to current limitations in the mapping system, each stage is given its own "island" apart from the other stages to exist on the map screen.
+                To aid with readability, each stage has been assigned its own color and the loading rooms have been given a single character as a label.
+                For example, this particular connection tells you that the gray K in Castle Entrance leads to the pink K in Royal Chapel.
+                The color of the label tells you the color of the stage it leads to and the character itself tells you the specific loading room.
+            </p>
+            <img src="assets/006-LoadingRoomLabels.png" />
+            <p>
+                Since the stages have been separated, the loading room that links each stage is actually duplicated.
+                To help with reading the map as you explore, it is recommended that you double-back every time you encounter a new loading room to ensure you get both ends of the loading room explored on the map.
+            </p>
+            <img src="assets/007-SaveEarly.png" />
+            <p>
+                Just to the left of this room in Royal Chapel is a Save Room.
+                Because softlocks are far more common in map rando, it is strongly encouraged that you <strong>save early and save often</strong>.
+                If you proceed up and to the right in Royal Chapel, you will eventually find an exit that takes you to the Outer Wall.
+                The Outer Wall is one of the stages that is difficult to change in map rando, due to how it is structured.
+                The same is also true for Colosseum and Castle Keep.
+                As a result, the layout of these stages will often feel very similar from seed to seed.
+            </p>
+            <img src="assets/008-CheckingSoulOfWolfLocation.png" />
+            <p>
+                The number of important checks is the same per stage in map rando as it is in the original game.
+                As a result, finding Outer Wall means there is another check you can make, with the Soul of Wolf location.
+                In this case, it is the Soul of Wolf Relic at its original location, which sometimes happens even with shuffled Relics enabled.
+                Although the Soul of Wolf Relic does enable new forms of movement, it is not considered a progression reward in map rando, and so the first intended progression reward is still yet to be found on this layer.
+                Veteran players of Symphony of the Night will be able to use the wolf form to explore some new areas, but those methods are all considered "out-of-logic" for map rando.
+            </p>
+            <p>
+                In this particular seed, there are many areas that can be partially explored with Alucard's base move set and a casual player's knowledge of game mechanics.
+                As you explore, you will eventually come across the first check that reveals progression, which for this seed is found at the Merman Statue location in Underground Caverns.
+            </p>
+            <img src="assets/009-FirstProgressionReward.png" width="840" />
+            <p>
+                The path to find it from the start of the game is as follows:
+                <ol>
+                    <li>In Castle Entrance, take the Alchemy Laboratory exit (gray K on the map)</li>
+                    <li>In Royal Chapel, take the Colosseum exit (light blue 4 on the map)</li>
+                    <li>In Outer Wall, take the Long Library exit (green 1 on the map)</li>
+                    <li>In Olrox's Quarters, take the Colosseum exit (dark blue Z on the map)</li>
+                    <li>In Underground Caverns, find the room with the Ferryman</li>
+                    <li>From there, take the passageway leading up</li>
+                    <li>Take the first passageway leading left as you travel upward through the stairwell room with the archers and pikemen</li>
+                </ol>
+            </p>
+            <p>
+                As previously mentioned, not all Relics are considered as forms of progression.
+                In map rando, the list of Relics and items that are considered progression rewards are as follows:
+                <ul>
+                    <li>Cube of Zoe</li>
+                    <li>Demon Card</li>
+                    <li>Echo of Bat</li>
+                    <li>Form of Mist</li>
+                    <li>Gravity Boots</li>
+                    <li>Jewel of Open</li>
+                    <li>Leap Stone</li>
+                    <li>Merman Statue</li>
+                    <li>Power of Mist</li>
+                    <li>Soul of Bat</li>
+                    <li>Spike Breaker</li>
+                </ul>
+            </p>
+            <p>
+                Each of the rewards listed above, either on its own or in conjunction with other rewards, has the potential to grant the player access to new areas in the game.
+                Most check locations you find will contain unimportant Relics, but every time you find one of the above rewards, it is very likely that your next form of progression will be found in one of the new areas you can reach with that reward.
+                So, with that in mind, now that we have found Leap Stone, we should look for areas that were previously unreachable to us without it in order to find the next form of progression.
+            </p>
+            <h2>Further exploration</h2>
+            <p>
+                You may have noticed already that most of the items found on the ground and inside breakable objects have been randomized.
+                If you have gotten lucky, you may have also noticed that the uncommon and rare drops from enemies have also been randomized.
+                This is because the <strong>Randomize items</strong> and <strong>Randomize enemy drops</strong> settings were both enabled.
+                If you return to the large staircase in Royal Chapel and use Leap Stone, you can reach a few of the breakable pots on the ledges.
+                Inside one of them, you will find the Vorpal Blade, a fairly strong weapon.
+            </p>
+            <img src="assets/010-RandomizeItems.png" />
+            <p>
+                As you explore around, you may come across situations where you can drop down into an area you have no guaranteed way back from.
+                This is what is called a "leap of faith" and they are common in map rando.
+                Some leaps of faith will wind up softlocking you, while others will actually be required for progression.
+                Since there is no way of knowing beforehand, it is very strongly recommended that you explore alternative paths first, or save beforehand so you can reload your last save if it turns out to be a deadend.
+            </p>
+            <img src="assets/011-LeapOfFaith.png" />
+            <p>
+                In this particular seed, the long drop in Underground Caverns is a leap of faith that you are expected to take in order to find the next progression.
+                The next intended progression reward happens to be at the Spike Breaker location in Catacombs.
+                Because the room connections have been randomized, however, this room is not locked behind the pitch black spike maze room in this particular seed, so it is already accessible without additional Relics.
+            </p>
+            <img src="assets/012-SecondProgressionReward.png" width="840" />
+            <p>
+                The path to find it from the start of the game (with Leap Stone) is as follows:
+                <ol>
+                    <li>In Castle Entrance, take the Alchemy Laboratory exit (gray K on the map)</li>
+                    <li>In Royal Chapel, take the Colosseum exit (light blue 4 on the map)</li>
+                    <li>In Outer Wall, take the Warp Rooms exit (green 1 on the map)</li>
+                    <li>In Olrox's Quarters, take the Colosseum exit (dark blue Z on the map)</li>
+                    <li>In Underground Caverns, take the Abandoned Mine exit (dark blue D on the map)</li>
+                    <li>In Abandoned Mine, take the Catacombs exit (purple C on the map)</li>
+                    <li>In Catacombs, proceed all the way to the left until you find the Spike Breaker room</li>
+                </ol>
+            </p>
+            <p>
+                You may have found the Long Library while exploring earlier, but if not, in this seed, it can be found by returning to the Outer Wall.
+                In map rando, the solver does not assume that you can afford the Relic in the shop unless you have already located Cube of Zoe.
+                This is to prevent requiring long durations of luck-based farming of enemies for gold to progress.
+                However, there is nothing preventing you from making what is called an "out-of-logic" check by purchasing the Shop Relic before finding Cube of Zoe.
+            </p>
+            <p>
+                This does not mean that Cube of Zoe is always optional, however, as Cube of Zoe is also required to open up the right statue pathway in the Clock Room in Marble Gallery.
+                In any seed where the <strong>Shuffle rooms</strong> setting is enabled, this pathway could wind up being mandatory to progress.
+                It is worth noting that all candles in map rando are left unchanged, so Stopwatches will be found in their original locations.
+            </p>
+            <img src="assets/013-Shop.png" />
+            <p>
+                Besides the Relic, all items in the shop are as they are in the original game and for the same prices.
+                In addition to purchasing Form of Mist from the shop, it is highly recommended that you pick up the Castle Map item.
+            </p>
+            <img src="assets/014-CastleMap.png" width="840" />
+            <p>
+                Rooms at the top of the map may appear cut off, and this is the result of technical limitations of the Castle Map item itself.
+                The Castle Map will reveal as much as it can of the map, but it will likely not reveal every location.
+                Although the colors will all be the same for unexplored areas, the characters in the loading room labels will still be visible and can still be used to plan your route accordingly.
+            </p>
+            <h2>Flight</h2>
+            <p>
+                Given that the progression reward we just found was Form of Mist, it is highly likely that our next progression reward will be found at the Soul of Bat location, so we should proceed there.
+            </p>
+            <img src="assets/015-Flight.png" />
+            <p>
+                In this seed, Soul of Bat happens to be at its original location.
+                This means that anywhere that requires flight to reach is now open to us.
+                The solver considers Gravity Boots and Leap Stone to be flight, as well, and for some seeds that will be first form of flight you acquire.
+                The solver does not consider Form of Mist and Power of Mist to be flight, so any checks made using Mist-powered flight should be considered "out-of-logic".
+                For logical purposes, the solver treats Mist-powered flight as similar to Leap Stone (this is needlessly conservative, and will likely be altered in a future update).
+            </p>
+            <p>
+                In map rando, before you find flight (either Soul of Bat or Leap Stone plus Gravity Boots), all forms of progression will be a clue as to where you should go next.
+                Since flight opens up so many possibilities, however, all layers after flight is found are no longer restricted to having only one form of progression.
+            </p>
+            <h2>Silver Ring and Gold Ring</h2>
+            <p>
+                While exploring Long Library, you may have already found Silver Ring, which is always placed on a random layer, and so can be found virtually anywhere a progression reward can be found.
+                If you have not found Silver Ring yet, it can be found at the Faerie Scroll location, which was already accessible to you even without Soul of Bat.
+            </p>
+            <img src="assets/016-SilverRing.png" />
+            <p>
+                Gold Ring is always placed on the final layer in First Castle, however, so that means finding it may require finding more forms of progression first.
+                It is important to remember that now that we have flight, each layer may have more than one form of progression on it, so any given form of progression may or may not be required.
+            </p>
+            <p>
+                You may occasionally come across unusual-looking barriers in map rando. All removable barriers in the game have been "normalized" so that they do not cause excessive glitching if you reach them from the "wrong" side.
+                This means some of them will look rather odd, and still others may behave slightly differently than they do in the original game.
+                Sometimes, breaking these barriers from the opposite side will prove challenging and may require some creativity on your part.
+            </p>
+            <img src="assets/017-BreakableBarriers.png" />
+            <p>
+                This barrier in Alchemy Laboratory, for instance, can't be broken with just Bat form, since untransforming to bring out your weapon moves you downward off the screen.
+                You can instead Mist form as you travel upward from the screen below it, which will allow you to strike it with your weapon before falling back down.
+                Because the barrier has been normalized for map rando, breaking it will only require only a single hit, unlike in the original game where it would normally require three.
+                There are other methods of breaking this barrier, as well, such as dive-kicking off of the candle in the room below.
+            </p>
+            <img src="assets/018-GoldRing.png" />
+            <p>
+                In this seed, Gold Ring is found at the Form of Mist location in Colosseum.
+            </p>
+            <img src="assets/019-PathToGoldRing.png" width="840" />
+            <p>
+                The path to find it from the start of the game (with Soul of Bat and Form of Mist) is as follows:
+                <ol>
+                    <li>In Castle Entrance, take the Alchemy Laboratory exit (gray K on the map)</li>
+                    <li>In Royal Chapel, take the Colosseum exit (light blue 4 on the map)</li>
+                    <li>In Outer Wall, take the Warp Rooms exit (green 1 on the map)</li>
+                    <li>In Olrox's Quarters, take the Royal Chapel exit (gold I on the map)</li>
+                    <li>In Alchemy Laboratory, take the Royal Chapel exit (teal J on the map)</li>
+                    <li>In Colosseum, proceed to the left and use Mist form to pass through the grate</li>
+                </ol>
+            </p>
+            <h2>Finish the Game</h2>
+            <p>
+                Holy Glasses is always placed in its original location, so now that you have the Silver Ring and Gold Ring, head to Marble Gallery and open up the floor in Clock Room.
+                The entire area beneath the Clock Room is kept in its original configuration, so finding Holy Glasses works the same as it does in the original game.
+                Once you acquire the Holy Glasses, proceed to Castle Keep and Save Richter.
+                Before you fight Richter, don't forget to check the remaining Relic locations in Castle Keep.
+            </p>
+            <img src="assets/020-GravityBoots.png" />
+            <p>
+                The layout of the Second Castle is an exact mirrored duplicate of the First Castle, so all of the routing you have learned thus far should still apply.
+                It can be helpful to take a screenshot of the map you have explored in the First Castle to make planning your route easier.
+                The locations of all of the Vlad Relics are the same in map rando as in the original game.
+                Bear in mind that, since the map is flipped in Second Castle, the loading room labels will also appear flipped.
+            </p>
+            <img src="assets/021-SecondCastleRoute.png" width="840" />
+            <p>
+                The path to find all five Vlads in the Second Castle (with all the progression relics from the First Castle) is as follows:
+                <ol>
+                    <li>In Reverse Keep, take the Clock Tower exit (dark blue S on the map)</li>
+                    <li>In Reverse Caverns, take the Marble Gallery exit (green Z on the map)</li>
+                    <li>In Death Wing's Lair, defeat Akmodan II and take the <strong>Rib of Vlad</strong></li>
+                    <li>In Death Wing's Lair, take the Marble Gallery exit (light blue 1 on the map)</li>
+                    <li>In Reverse Outer Wall, defeat Creature and take the <strong>Tooth of Vlad</strong></li>
+                    <li>In Reverse Outer Wall, take the Clock Tower exit (gray 4 on the map)</li>
+                    <li>In Anti-Chapel, defeat Medusa and take the <strong>Heart of Vlad</strong></li>
+                    <li>In Anti-Chapel, take the Olrox's Quarters exit (purple Y on the map)</li>
+                    <li>In Black Marble Gallery, take the Underground Caverns exit (dark blue H on the map)</li>
+                    <li>In Cave, defeat Death and take the <strong>Eye of Vlad</strong></li>
+                    <li>In Cave, take the Warp Rooms exit (purple H on the map)</li>
+                    <li>In Black Marble Gallery, take the Outer Wall exit (orange U on the map)</li>
+                    <li>In Reverse Clock Tower, defeat Darkwing Bat and take the <strong>Ring of Vlad</strong></li>
+                    <li>In Reverse Clock Tower, take the Castle Keep exit (purple U on the map)</li>
+                    <li>In Black Marble Gallery, return to the Clock Room and defeat Shaft and Dracula</li>
+                </ol>
+            </p>
+            <img src="assets/022-End.png" />
+            <p>
+                Congratulations on finishing this map rando seed.
+                Return <a href="index.html">here</a> if you wish to generate your own map rando seeds.
+            </p>
+        </section>
+    </body>
+</html>
