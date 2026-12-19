@@ -442,6 +442,7 @@
     // 5. Apply preset options (data-driven)
     function applyOptions(options) {
       const userPersistent = ["tournamentMode", "showSpoilers", "seasonalPhrasesMode", "music", "bossMusicSeparation"];
+      const structureOpts = ["startingEquipment", "enemyDrops", "itemLocations", "prologueRewards"];
 
       // First, sync the standard options metadata checkboxes
       optionsMeta.forEach(opt => {
@@ -452,8 +453,7 @@
 
         // Only apply checkbox logic to checkboxes
         if (el.type === "checkbox") {
-          const isStructured = opt.longId === "startingEquipment" || opt.longId === "enemyDrops" || opt.longId === "itemLocations" || opt.longId === "prologueRewards";
-          if (isStructured && typeof presetValue === "object") {
+          if (structureOpts.includes(opt.longId) && typeof presetValue === "object") {
             el.checked = true;
             return;
           }
