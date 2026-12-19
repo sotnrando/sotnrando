@@ -575,11 +575,14 @@
     elems.showSpoilers.checked = true;
   }
 
+  // actually sets the complexxity for settings and site refresh
   function complexityChange() {
     localStorage.setItem('complexity', elems.complexity.value);
     elems.complexityCurrentValue.innerText = `(${elems.complexity.value})`;
   }
 
+  // updates the number for complexity on the website while the user drags the 
+  // dial back and forth
   function updateCurrentComplexityValue() {
     elems.complexityCurrentValue.innerText = `(${elems.complexity.value})`;
   }
@@ -623,7 +626,6 @@
     elems.statMax.addEventListener('input', updateCurrentStatMaxValue);
   }
 
-
   document.addEventListener('DOMContentLoaded', () => {
     const slider = document.getElementById('complexity');
     const currentValueElement = document.getElementById('complexityCurrentValue');
@@ -632,8 +634,7 @@
 
       // Update the displayed value live while dragging
       slider.addEventListener('input', () => {
-        const value = parseInt(slider.value, 10);
-        currentValueElement.textContent = value;
+        currentValueElement.textContent = slider.value
       });
 
       // Only warn when the slider is released
