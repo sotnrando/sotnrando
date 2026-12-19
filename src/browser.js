@@ -604,12 +604,14 @@
     generateComplexityDataListItems(max)
     elems.complexityMaxValue.innerText = max
 
+    // elems.complexity.value is not always set as int so we convert it before 
+    // comparison
     if (+elems.complexity.value > max) {
       elems.complexity.value = max
     }
   }
 
-  function statMaxChange() {
+  function updateCurrentStatMaxValue() {
     elems.statMaxCurrentValue.innerText = `(${elems.statMax.value})`;
   }
 
@@ -618,7 +620,7 @@
     elems.statMax.value = saved;
     elems.statMaxCurrentValue.innerText = `(${saved})`;
 
-    elems.statMax.addEventListener('input', statMaxChange);
+    elems.statMax.addEventListener('input', updateCurrentStatMaxValue);
   }
 
 
