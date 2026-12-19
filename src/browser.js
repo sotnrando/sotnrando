@@ -218,6 +218,7 @@
     cycleText();
   }
 
+  // loads options previously used on the website
   function loadPastOptions() {
     // --- Complexity ---
     loadOption("complexity", complexityChange, 7);
@@ -258,6 +259,8 @@
     loadOption("preset", presetChange, true);
   }
 
+  // shows the warning to the user that they are not using the release version 
+  // of the site directly from sotn.io
   function showDevWarning() {
     document.body.classList.add('dev')
     document.getElementById('dev-border').classList.add('dev')
@@ -346,10 +349,12 @@
   function seedChange() {
     disableDownload()
     elems.copy.disabled = true
+    // this is never used by browser but is needed to call core_randomizer
     haveChecksum = false
   }
 
-  function presetChange(event) {                                                    //Disables options if presets is checked.
+  //Disables options if presets is checked.
+  function presetChange(event) {
     elems.presetSelect.classList.remove('hide')
     elems.presetDetails.classList.remove('hide')
     presetIdChange()
@@ -1024,6 +1029,7 @@
     setTimeout(() => elems.notification.classList.add('hide'), 2000)
     setTimeout(() => {
       elems.notification.classList.remove('success')
+      elems.notification.classList.remove('animate')
       animationDone = true
     }, 4000)
   }
