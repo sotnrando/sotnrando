@@ -793,7 +793,7 @@
   }
 
 
-  function fileChange(event) {
+  function fileChange() {
     if (elems.file.files[0]) {
       resetState()
       selectedFile = elems.file.files[0]
@@ -803,7 +803,7 @@
     }
   }
 
-  function dragLeaveListener(event) {
+  function dragLeaveListener() {
     elems.target.classList.remove('active')
   }
 
