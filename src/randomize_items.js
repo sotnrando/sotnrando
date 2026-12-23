@@ -1665,6 +1665,8 @@
       ['#0000007f', '#000000ff', '#304050ff', '#686078ff', '#b0a8b0ff', '#f8f8f8ff', '#483848ff', '#100028ff', '#683000ff', '#b05030ff', '#f89878ff', '#f8b098ff', '#f8d8b0ff', '#907800ff', '#102828ff', '#00e0f8ff', ], // Black
       ['#0000007f', '#000000ff', '#286060ff', '#808080ff', '#a0a0a0ff', '#e0e0e0ff', '#b860f8ff', '#380060ff', '#601060ff', '#b05028ff', '#e08060ff', '#e0a080ff', '#e0c8a0ff', '#a06000ff', '#8000f8ff', '#f80000ff', ], // Purple (MottZilla)
       ['#0000007f', '#000000ff', '#286060ff', '#808080ff', '#a0a0a0ff', '#e0e0e0ff', '#204080ff', '#080830ff', '#381800ff', '#683818ff', '#905838ff', '#886850ff', '#b07848ff', '#684020ff', '#202080ff', '#f86000ff', ], // the_swarm
+      ['#0000007f', '#000000ff', '#284868ff', '#688098ff', '#a8c0d8ff', '#e8f0f8ff', '#f8f8f8ff', '#484868ff', '#683000ff', '#b05030ff', '#f89878ff', '#f8b098ff', '#f8d8b0ff', '#907800ff', '#a8a8d0ff', '#f8f8f8ff', ], // White Ranger
+      ['#0000007f', '#000000ff', '#583800ff', '#a07810ff', '#d8b030ff', '#f8e880ff', '#483848ff', '#100028ff', '#602800ff', '#b05028ff', '#e08060ff', '#e0a080ff', '#e0c8a0ff', '#a06000ff', '#102828ff', '#f80000ff', ], // Shadow tunic / Gold plate / Default skin
     ];
     const RichterPaletteCount = palettesRichter.length
     let colorR = Math.floor(rng() * RichterPaletteCount)
@@ -1736,6 +1738,10 @@
       ['#0000007f', '#504068ff', '#985018ff', '#c87840ff', '#e0b868ff', '#2080b8ff', '#18b8a8ff', '#48d0d0ff', '#c08020ff', '#f8c020ff', '#302068ff', '#504068ff', '#485878ff', '#6898a0ff', '#b0b8c0ff', '#d8d8d8ff', ], // Light blue
       ['#0000007f', '#483008ff', '#784028ff', '#c87840ff', '#e0b868ff', '#201838ff', '#403030ff', '#304050ff', '#c08020ff', '#f8c020ff', '#181828ff', '#383838ff', '#304050ff', '#606870ff', '#90a8a8ff', '#d8d8d8ff', ], // Black
       ['#0000007f', '#601060ff', '#985018ff', '#c06850ff', '#e0a080ff', '#481078ff', '#7818a0ff', '#8828f0ff', '#c08020ff', '#f8c020ff', '#181828ff', '#383838ff', '#386860ff', '#708890ff', '#b0b8c0ff', '#d8d8d8ff', ], // Purple
+      ['#0000007f', '#401800ff', '#803818ff', '#b06030ff', '#d09050ff', '#582008ff', '#a05020ff', '#e09048ff', '#402008ff', '#805818ff', '#181008ff', '#302010ff', '#504028ff', '#806848ff', '#c8b090ff', '#f0e0c0ff', ], // Autumn Dusk
+      ['#0000007f', '#483008ff', '#985018ff', '#c87840ff', '#e0b868ff', '#38a888ff', '#68d8b8ff', '#b0f8e0ff', '#d05890ff', '#f898c8ff', '#304858ff', '#486878ff', '#689098ff', '#98c0c8ff', '#d8f0f0ff', '#f8f8f0ff', ], // Candy Mint
+      ['#0000007f', '#483008ff', '#985018ff', '#c87840ff', '#e0b868ff', '#101018ff', '#303040ff', '#585870ff', '#a0b0c0ff', '#e8f0f8ff', '#080810ff', '#181820ff', '#303038ff', '#505860ff', '#808090ff', '#b8b8c8ff', ], // Gothic Gray
+      ['#0000007f', '#503020ff', '#a05840ff', '#d89070ff', '#f8c8a0ff', '#101018ff', '#303040ff', '#585870ff', '#b01800ff', '#f84818ff', '#080810ff', '#181820ff', '#303038ff', '#505860ff', '#808090ff', '#b8b8c8ff', ], // Dread Red
     ];
     const MariaPaletteCount = palettesMaria.length
     let colorM = Math.floor(rng() * MariaPaletteCount)
