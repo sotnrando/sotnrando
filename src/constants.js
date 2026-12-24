@@ -2299,7 +2299,6 @@
     "It just works!",
     "Do the math!",
     "Definitely a real randomizer!",
-    "BUFFER DO NOT DELETE!",
     "Em memoria de Roberto!",
     "Try SymphonyRecomp!",
     "Try The Preset Generator!",
@@ -2308,6 +2307,12 @@
     "Saturn Maria Exists!",
     "SOTN zOMGUltimate120FPS8KSTEAMDECK Edition!",
     "Rose has the hots for Alucard!",
+    "He touched it. eld's not JS-compatible.",
+    "SOTNGPT, finish the seed. Make no mistakes!",
+    "A series of entities!",
+    "Doppleganger9999!",
+    "Life is better with Skull shield!",
+    "BUFFER DO NOT DELETE!",
   ]
 
   // Prides splash phrases are considered part of the "Seasonal Phrases" for 

@@ -1,6 +1,22 @@
 {
     "changelog": [
         {
+            "date": "January 11, 2026",
+            "sections": {
+                "Preset Updates": [
+                    "You can Glitch if you want to, you can leave eldri7ch behind. 'Cause eldri7ch don't Glitch and if they don't Glitch, then they're no friends of mine."
+                ],
+                "Option Updates": [
+                    "Fixed a bug that made Rainbow Robe not rainbow."
+                ],
+                "Website Updates": [
+                    ""
+                ],
+                "Program Updates": [
+                    ""
+                ]
+            }
+        },{
             "date": "December 10, 2026",
             "sections": {
                 "Preset Updates": [
@@ -13,7 +29,7 @@
                 ],
                 "Website Updates": [
                     "Added SOTN Map Randomizer created by Sestren as a separate page. It is available under the 'Randomizer' drop-down on the navbar.",
-                    "     This will be expanded upon and incorporate as we move forward."
+                    "     This will be expanded upon and incorporated as we move forward."
                 ],
                 "Program Updates": [
                     "Updated the project description.",
