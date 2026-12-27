@@ -6019,6 +6019,7 @@
             console.log(' ... Randomize enemy drops')
             result.seeds.enemyDropRandomizer = shufflerOptions.enemyDropRandomizer.seed ?? (result.seeds.seedName + '.enemyDropRandomizer')
             const enemyDropChanges = enemyDropRandomizer.randomizeEnemyDrops(result.seeds.enemyDropRandomizer)
+            console.log('enemyDropChanges:', enemyDropChanges)
             result.changes.push(enemyDropRandomizer.getEnemyDropChanges(enemyDropChanges))
         }
         // Randomize gear
@@ -6026,6 +6027,7 @@
             console.log(' ... Randomize gear')
             result.seeds.gearRandomizer = shufflerOptions.gearRandomizer.seed ?? (result.seeds.seedName + '.gearRandomizer')
             const gearChanges = gearRandomizer.randomizeGear(result.seeds.gearRandomizer)
+            console.log('gearChanges:', gearChanges)
             result.changes.push(gearRandomizer.getGearChanges(gearChanges))
         }
         // Randomize items
