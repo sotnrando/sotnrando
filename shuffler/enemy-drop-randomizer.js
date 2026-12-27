@@ -21,31 +21,31 @@
     }
 
     const ITEM_IDS = {
-        // prizeHeart1: 0,
-        // prizeHeart5: 1,
-        // prizeGold1: 2,
-        // prizeGold25: 3,
-        // prizeGold50: 4,
-        // prizeGold100: 5,
-        // prizeGold250: 6,
-        // prizeGold400: 7,
+        prizeHeart1: 0,
+        prizeHeart5: 1,
+        prizeGold1: 2,
+        prizeGold25: 3,
+        prizeGold50: 4,
+        prizeGold100: 5,
+        prizeGold250: 6,
+        prizeGold400: 7,
         prizeGold700: 8,
         prizeGold1000: 9,
         prizeGold2000: 10,
         prizeGold5000: 11,
-        // upgradeHeartMax: 12,
-        // prizeFakeTurkey: 13,
-        // subweaponDagger: 14,
-        // subweaponAxe: 15,
-        // subweaponCross: 16,
-        // subweaponHolyWater: 17,
-        // subweaponStopwatch: 18,
-        // subweaponBible: 19,
-        // subweaponReboundStone: 20,
-        // subweaponVibhuti: 21,
-        // subweaponAgunea: 22,
-        // upgradeLifeMax: 23,
-        // emptyHandSlot: 128,
+        upgradeHeartMax: 12,
+        prizeFakeTurkey: 13,
+        subweaponDagger: 14,
+        subweaponAxe: 15,
+        subweaponCross: 16,
+        subweaponHolyWater: 17,
+        subweaponStopwatch: 18,
+        subweaponBible: 19,
+        subweaponReboundStone: 20,
+        subweaponVibhuti: 21,
+        subweaponAgunea: 22,
+        upgradeLifeMax: 23,
+        emptyHandSlot: 128,
         itemMonsterVial1: 129,
         itemMonsterVial2: 130,
         itemMonsterVial3: 131,
@@ -171,7 +171,7 @@
         itemAlucardSword: 251,
         itemMablungSword: 252,
         itemBadelaire: 253,
-        // specialSwordFamiliar: 254,
+        specialSwordFamiliar: 254,
         itemGreatSword: 255,
         itemMace: 256,
         itemMorningstar: 257,
@@ -214,7 +214,7 @@
         itemLibraryCard: 294,
         itemAlucartShield: 295,
         itemAlucartSword: 296,
-        // emptyArmorSlot: 297,
+        emptyArmorSlot: 297,
         itemClothTunic: 298,
         itemHideCuirass: 299,
         itemBronzeCuirass: 300,
@@ -240,7 +240,7 @@
         itemDraculaTunic: 320,
         itemGodsGarb: 321,
         itemAxeLordArmor: 322,
-        // emptyHeadSlot: 323,
+        emptyHeadSlot: 323,
         itemSunglasses: 324,
         itemBallroomMask: 325,
         itemBandanna: 326,
@@ -262,7 +262,7 @@
         itemDragonHelm: 342,
         itemSilverCrown: 343,
         itemWizardHat: 344,
-        // emptyCapeSlot: 345,
+        emptyCapeSlot: 345,
         itemClothCape: 346,
         itemReverseCloak: 347,
         itemElvenCloak: 348,
@@ -271,7 +271,7 @@
         itemBloodCloak: 351,
         itemJosephsCloak: 352,
         itemTwilightCloak: 353,
-        // emptyAccessorySlot: 354,
+        emptyAccessorySlot: 354,
         itemMoonstone: 355,
         itemSunstone: 356,
         itemBloodstone: 357,
@@ -305,6 +305,52 @@
         itemSecretBoots: 385,
         itemAlucartMail: 386,
     }
+
+    // NOTE(sestren): Certain items are being removed from the enemy drop pool even if an enemy in the vanilla game
+    // dropped that item. This is done intentionally so the player can always tell when an enemy drops one of their
+    // uncommon or rare items. Notably, this applies to the following:
+    // - prizeGold100
+    // - prizeGold250
+    // - prizeGold400 (impossible with at least one Ring of Arcana)
+    // - itemMealTicket (impossible without at least two Rings of Arcana)
+    // - subweaponAxe (indistinguishable from a normal Big Heart drop if the player has the Axe already equipped)
+    const FORBIDDEN_ITEMS = [
+    // major progression items
+        'itemSpikeBreaker',
+        'itemHolyGlasses',
+        'itemGoldRing',
+        'itemSilverRing',
+    // can be confused for a common item pool drop
+        'itemMealTicket',
+        'prizeGold1',
+        'prizeGold25',
+        'prizeGold50',
+        'prizeGold100',
+        'prizeGold250',
+        'prizeGold400',
+        'prizeHeart1',
+        'prizeHeart5',
+        'subweaponAgunea',
+        'subweaponAxe',
+        'subweaponBible',
+        'subweaponCross',
+        'subweaponDagger',
+        'subweaponHolyWater',
+        'subweaponReboundStone',
+        'subweaponStopwatch',
+        'subweaponVibhuti',
+    // permanent upgrades
+        'upgradeHeartMax',
+        'upgradeLifeMax',
+    // other
+        'emptyAccessorySlot',
+        'emptyArmorSlot',
+        'emptyCapeSlot',
+        'emptyHandSlot',
+        'emptyHeadSlot',
+        'prizeFakeTurkey',
+        'specialSwordFamiliar',
+    ]
 
     const ENEMIES = {
         archer: {
@@ -995,7 +1041,11 @@
 
     function randomizeEnemyDrops(seed) {
         const rng = seedrandom(seed)
-        const itemPool = Array.from(Object.keys(ITEM_IDS))
+        const permittedItems = Object.keys(ITEM_IDS)
+        .filter((itemName) => {
+            return !FORBIDDEN_ITEMS.includes(itemName)
+        })
+        const itemPool = Array.from(permittedItems)
         const result = {}
         Object.entries(ENEMIES)
         .forEach(([enemyName, enemyInfo]) => {

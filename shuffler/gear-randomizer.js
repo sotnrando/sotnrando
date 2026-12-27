@@ -313,15 +313,17 @@
             'itemBloodstone',
             'itemStaurolite',
             'itemRingOfPales',
-            // 'itemZircon',
-            // 'itemAquamarine',
-            // 'itemTurquoise',
-            // 'itemOnyx',
-            // 'itemGarnet',
-            // 'itemOpal',
-            // 'itemDiamond',
+            'itemZircon',
+            'itemAquamarine',
+            'itemTurquoise',
+            'itemOnyx',
+            'itemGarnet',
+            'itemOpal',
+            'itemDiamond',
             'itemLapisLazuli',
             'itemRingOfAres',
+            'itemGoldRing',
+            'itemSilverRing',
             'itemRingOfVarda',
             'itemRingOfArcana',
             'itemMysticPendant',
@@ -456,7 +458,7 @@
             'itemHighPotion',
             'itemElixir',
             'itemMannaPrism',
-            // 'itemLibraryCard',
+            'itemLibraryCard',
         ],
         head: [
             'itemSunglasses',
@@ -548,7 +550,6 @@
             'itemChakram',
             'itemHolbeinDagger',
             'itemBlueKnuckles',
-            'itemDynamite',
             'itemRunesword',
             'itemVorpalBlade',
             'itemCrissaegrim',
@@ -573,6 +574,24 @@
             'itemYasutsuna',
         ],
     }
+
+    const FORBIDDEN_ITEMS = [
+    // major progression items
+        'itemSpikeBreaker',
+        'itemHolyGlasses',
+        'itemGoldRing',
+        'itemSilverRing',
+    // can lead to too many out-of-logic Shop relic checks
+        'itemZircon',
+        'itemAquamarine',
+        'itemTurquoise',
+        'itemOnyx',
+        'itemGarnet',
+        'itemOpal',
+        'itemDiamond',
+    // can lead to too many out-of-logic Library checks
+        'itemLibraryCard',
+    ]
 
     const GEAR = {
         guaranteedDrop: {
@@ -777,7 +796,11 @@
         const pools = {}
         Object.entries(ITEM_POOLS)
         .forEach(([poolName, pool]) => {
-            pools[poolName] = common.shuffleArray(rng, Array.from(pool))
+            const permittedItems = pool
+            .filter((itemName) => {
+                return !FORBIDDEN_ITEMS.includes(itemName)
+            })
+            pools[poolName] = common.shuffleArray(rng, Array.from(permittedItems))
         })
         const result = {
             guaranteedDrop: {
