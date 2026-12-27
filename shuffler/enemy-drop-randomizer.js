@@ -311,7 +311,7 @@
     // uncommon or rare items. Notably, this applies to the following:
     // - prizeGold100
     // - prizeGold250
-    // - prizeGold400 (impossible with at least one Ring of Arcana)
+    // - prizeGold400 (impossible without at least one Ring of Arcana)
     // - itemMealTicket (impossible without at least two Rings of Arcana)
     // - subweaponAxe (indistinguishable from a normal Big Heart drop if the player has the Axe already equipped)
     const FORBIDDEN_ITEMS = [
