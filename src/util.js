@@ -10610,7 +10610,7 @@
         writeTargetData(0, 142, 0, enemyHasVlad(141))
         writeTargetData(0, 143, 0, enemyHasVlad(141))
 		// enable drop
-        data.writeChar(0xb6ed5, 0x24)
+        data.writeChar(0xb7135, 0x24)
       }		
     }
     
