@@ -91,7 +91,8 @@
     "gourmet-race",
     "collector",
     "hoarder",
-    "beyond-confirmed-sum26te"
+    "beyond-confirmed-sum26te",
+    "blood-mage"
   ],
   "engines": {
     "node": ">=15"
