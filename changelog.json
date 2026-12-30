@@ -7,13 +7,14 @@
                     "You can Glitch if you want to, you can leave eldri7ch behind. 'Cause eldri7ch don't Glitch and if they don't Glitch, then they're no friends of mine."
                 ],
                 "Option Updates": [
-                    "Fixed a bug that made Rainbow Robe not rainbow."
+                    "Fixed a bug that made Rainbow Robe not rainbow.",
+                    "Added an option to reveal the map."
                 ],
                 "Website Updates": [
                     ""
                 ],
                 "Program Updates": [
-                    ""
+                    "Fixed a bug that made Winged Guard drop broken items if Bounty Hunter selected Ourobouros as a target."
                 ]
             }
         },{

@@ -1168,6 +1168,25 @@
 	simple: true,
  	argvFlag: "bool",
 	autoBuild: true
+  }, {
+	name: "Map Reveal", 
+	longId: "mapRevealMode", 
+	shortId: "mapReveal", 
+	htmlElement: "map-reveal", 
+	cliArg: "map", 
+	longDescript: "Automatically reveals the map for exploration.", 
+	shortDescript: "Automatically reveals the map.", 
+	incompatibleOptions: [
+	],
+	requiredOptions: [
+	],
+	incompatiblePresets: [
+	], 
+	functionCall: util.applyMapRevealPatches, 
+	rngNeeded: false, 
+	simple: true,
+ 	argvFlag: "bool",
+	autoBuild: true
   }
 
 //   , {

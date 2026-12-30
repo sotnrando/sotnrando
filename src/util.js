@@ -3140,6 +3140,7 @@
     cornucopiaMode,
     enhancedWeaponsMode,
     gravityBoostMode,
+    mapRevealMode,
     newGoalsSet,
     startStatRandoMode,
     writes,
@@ -3202,6 +3203,7 @@
     this.cornucopiaMode = cornucopiaMode
     this.enhancedWeaponsMode = enhancedWeaponsMode
     this.gravityBoostMode = gravityBoostMode
+    this.mapRevealMode = mapRevealMode
     this.newGoalsSet = newGoalsSet
     this.startStatRandoMode = startStatRandoMode
     if (writes) {
@@ -3421,6 +3423,8 @@
     this.enhancedWeapons = false
     // gravity boost
     this.gravityBoost = false
+    // map reveal
+    this.mapReveal = false
     // new goals for completion.
     this.newGoals = undefined
     // Starting Stat Randomizer
@@ -3813,6 +3817,9 @@
     }
     if ('gravityBoostMode' in json) {
       builder.gravityBoostMode(json.gravityBoostMode)
+    }
+    if ('mapRevealMode' in json) {
+      builder.mapRevealMode(json.mapRevealMode)
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in json) {
@@ -4240,6 +4247,9 @@
     }
     if ('gravityBoostMode' in preset) {
       this.gravityBoost = preset.gravityBoost
+    }
+    if ('mapRevealMode' in preset) {
+      this.mapReveal = preset.mapReveal
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in preset) {
@@ -5127,6 +5137,11 @@
       this.gravityBoost = enabled
     }
   
+  PresetBuilder.prototype.mapRevealMode =
+    function mapRevealMode(enabled) {
+      this.mapReveal = enabled
+    }
+  
   // ============================== Preset: Argument ==========================
   
   // Assign New Goals
@@ -5494,6 +5509,7 @@
     const cornucopia = self.cornucopia
     const enhancedWeapons = self.enhancedWeapons
     const gravityBoost = self.gravityBoost
+    const mapReveal = self.mapReveal
     const newGoals = self.newGoals
     const startStatRando = self.startStatRando
     const writes = self.writes
@@ -5556,6 +5572,7 @@
       cornucopia,
       enhancedWeapons,
       gravityBoost,
+      mapReveal,
       newGoals,
       startStatRando,
       writes,
@@ -12593,6 +12610,31 @@
     return data
   }
 
+  function applyMapRevealPatches() {
+    // console.log('Enhanced Weapon Patches')
+
+    const data = new checked()
+    let offset = 0x000fa948
+    
+    // condense the poorly optimized function for resetting things during init
+    offset = data.writeWord(offset, 0x3c018004)
+    offset = data.writeWord(offset, 0x34300000)
+    offset = data.writeWord(offset, 0x2610cac0)
+    offset = data.writeWord(offset, 0xae000000)
+    offset = data.writeWord(offset, 0x34020008)
+    offset = data.writeWord(offset, 0xac22cac8)
+    offset = data.writeWord(offset, 0x34020001)
+    offset = data.writeWord(offset, 0xac20cac4)
+    offset = data.writeWord(offset, 0xac20caf8)
+    offset = data.writeWord(offset, 0xac22cafc)
+    // call the map function with room to spare
+    offset = data.writeWord(offset, 0x0c03c8a2)
+    offset = data.writeWord(offset, 0x34040000)
+    offset = data.writeWord(offset, 0x00000000)
+
+    return data
+  }
+
   // =========================================================================
   //  #region Website: Argument
   // =========================================================================
@@ -13481,6 +13523,7 @@
     applyRainbowMantlePatches: applyRainbowMantlePatches,
     applyEnhancedWeaponPatches: applyEnhancedWeaponPatches,
     applyGravityBoostPatches: applyGravityBoostPatches,
+    applyMapRevealPatches: applyMapRevealPatches,
     applyAlucardLiner: applyAlucardLiner,
     randomizeRelics: randomizeRelics,
     randomizeItems: randomizeItems,
