@@ -8,10 +8,8 @@
                 ],
                 "Option Updates": [
                     "Fixed a bug that made Rainbow Robe not rainbow.",
-                    "Added an option to reveal the map."
-                ],
-                "Website Updates": [
-                    ""
+                    "Added an option to reveal the map.",
+                    "Added an option to randomize the sound played when back-dashing."
                 ],
                 "Program Updates": [
                     "Fixed a bug that made Winged Guard drop broken items if Bounty Hunter selected Ourobouros as a target."
