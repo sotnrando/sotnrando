@@ -102,13 +102,15 @@ BrowserUtils.getCurrentOptions = function getCurrentOptions() {
         const optionsMeta = sotnRando.optionsArray;
 
         optionsMeta.forEach(opt => {
-            const longId = opt.longId;
             const displayName = opt.name;
-            const elemId = BrowserUtils.toKebabCase(longId);
+            const elemId = opt.htmlElement;
             const input = document.getElementById(elemId);
 
-            // Store using the DISPLAY NAME
-            options[displayName] = input?.checked ?? false;
+            if (input) {
+                options[displayName] = input.checked;
+            } else {
+                console.warn(`Options Log: Missing checkbox for ${displayName} (${elemId})`);
+            }
         });
 
         // Preset name
