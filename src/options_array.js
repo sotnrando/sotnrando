@@ -1187,6 +1187,25 @@
 	simple: true,
  	argvFlag: "bool",
 	autoBuild: true
+  }, {
+	name: "Backdash Sounds", 
+	longId: "dashSoundRandoMode", 
+	shortId: "dashSoundRando", 
+	htmlElement: "dash-sound-rando", 
+	cliArg: "dsr", 
+	longDescript: "Randomizes the sound played when Alucard back-dashes.", 
+	shortDescript: "Randomizes the sound played when Alucard back-dashes.", 
+	incompatibleOptions: [
+	],
+	requiredOptions: [
+	],
+	incompatiblePresets: [
+	], 
+	functionCall: util.applyDashSoundRandoPatches, 
+	rngNeeded: true, 
+	simple: true,
+ 	argvFlag: "bool",
+	autoBuild: true
   }
 
 //   , {

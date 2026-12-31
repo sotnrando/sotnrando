@@ -3141,6 +3141,7 @@
     enhancedWeaponsMode,
     gravityBoostMode,
     mapRevealMode,
+    dashSoundRandoMode,
     newGoalsSet,
     startStatRandoMode,
     writes,
@@ -3204,6 +3205,7 @@
     this.enhancedWeaponsMode = enhancedWeaponsMode
     this.gravityBoostMode = gravityBoostMode
     this.mapRevealMode = mapRevealMode
+    this.dashSoundRandoMode = dashSoundRandoMode
     this.newGoalsSet = newGoalsSet
     this.startStatRandoMode = startStatRandoMode
     if (writes) {
@@ -3425,6 +3427,8 @@
     this.gravityBoost = false
     // map reveal
     this.mapReveal = false
+    // map reveal
+    this.dashSoundRando = false
     // new goals for completion.
     this.newGoals = undefined
     // Starting Stat Randomizer
@@ -3820,6 +3824,9 @@
     }
     if ('mapRevealMode' in json) {
       builder.mapRevealMode(json.mapRevealMode)
+    }
+    if ('dashSoundRandoMode' in json) {
+      builder.dashSoundRandoMode(json.dashSoundRandoMode)
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in json) {
@@ -4250,6 +4257,9 @@
     }
     if ('mapRevealMode' in preset) {
       this.mapReveal = preset.mapReveal
+    }
+    if ('dashSoundRandoMode' in preset) {
+      this.dashSoundRando = preset.dashSoundRando
     }
     // ============================= Preset: Argument =========================
     if ('newGoalsSet' in preset) {
@@ -5142,6 +5152,11 @@
       this.mapReveal = enabled
     }
   
+  PresetBuilder.prototype.dashSoundRandoMode =
+    function dashSoundRandoMode(enabled) {
+      this.dashSoundRando = enabled
+    }
+  
   // ============================== Preset: Argument ==========================
   
   // Assign New Goals
@@ -5510,6 +5525,7 @@
     const enhancedWeapons = self.enhancedWeapons
     const gravityBoost = self.gravityBoost
     const mapReveal = self.mapReveal
+    const dashSoundRando = self.dashSoundRando
     const newGoals = self.newGoals
     const startStatRando = self.startStatRando
     const writes = self.writes
@@ -5573,6 +5589,7 @@
       enhancedWeapons,
       gravityBoost,
       mapReveal,
+      dashSoundRando,
       newGoals,
       startStatRando,
       writes,
@@ -12634,6 +12651,21 @@
 
     return data
   }
+  
+  function applyDashSoundRandoPatches(rng) {
+
+    const data = new checked()
+    let offset = 0x0012c1dc
+    let newSound
+
+    // Choose your adventure! (Pick one of the below)
+    newSound = Math.floor(rng() * Math.floor(255))
+
+    // condense the poorly optimized function for resetting things during init
+    offset = data.writeChar(offset, newSound)
+
+    return data
+  }
 
   // =========================================================================
   //  #region Website: Argument
@@ -13524,6 +13556,7 @@
     applyEnhancedWeaponPatches: applyEnhancedWeaponPatches,
     applyGravityBoostPatches: applyGravityBoostPatches,
     applyMapRevealPatches: applyMapRevealPatches,
+    applyDashSoundRandoPatches: applyDashSoundRandoPatches,
     applyAlucardLiner: applyAlucardLiner,
     randomizeRelics: randomizeRelics,
     randomizeItems: randomizeItems,

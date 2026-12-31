@@ -110,6 +110,7 @@ BrowserConstants.elems = {
     enhancedWeaponsMode: document.getElementById('enhanced-weapons'),
     gravityBoostMode: document.getElementById('gravity-boost'),
     mapRevealMode: document.getElementById('map-reveal'),
+    dashSoundRandoMode: document.getElementById('dash-sound-rando'),
     instantDeathMode: document.getElementById('instant-death-mode'),
     levelOneMode: document.getElementById('level-one-mode'),
     easyMode: document.getElementById('easy-mode'),
