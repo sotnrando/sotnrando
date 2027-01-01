@@ -665,6 +665,14 @@
       'b', 'a'
     ];
 
+    const MYLOVE = [ 
+      'ArrowDown', 'ArrowDown', 
+      'ArrowUp', 'ArrowUp',
+      'ArrowRight', 'ArrowLeft',
+      'ArrowRight', 'ArrowLeft',
+      'b', 'a'
+    ]
+
     // Track keys pressed
     window._secretKeys = window._secretKeys || [];
     window._secretKeys.push(e.key);
@@ -711,6 +719,25 @@
         openTab('tab-troll');
       }
     }
+
+    if (keys === MYLOVE.join(',')) {
+      const container = document.getElementById("mylove-container");
+      //this is a tribute to my love's father that passed away. May he rest in peace. 0208 -crazy
+      if (container) {
+          container.innerHTML = `
+              <h2 style="text-align:center;">Dedicated to a loving father! 0208 </h2>
+              <div style="display:flex; justify-content:center; align-items:center; width:100%;">
+                  <img
+                      src="https://i.postimg.cc/bNWTtGLM/monarch-butterfly.jpg"
+                      alt="Monarch Butterfly"
+                      style= "max-width:35%; min-width:25%; height:auto; display:block;"
+                  >
+              </div>
+          `;
+
+          openTab('tab-mylove');
+      }
+}
 
     // --- Dev Stash Code ---
     if (keys === DEVSTASH.join(',')) {
